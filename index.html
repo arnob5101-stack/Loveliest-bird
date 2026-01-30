@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Only Bird 🌿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-green: #2d5a27;
+            --soft-gold: #f3e5ab;
+            --heart-red: #ff4b5c;
+            --cream-white: #fdfdfd;
+            --text-dark: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a1a, #2d5a27);
+            font-family: 'Playfair Display', serif; /* Elegant font for the main text */
+            overflow: hidden; /* Hide scrollbars for falling elements */
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* --- Falling Elements (Birds, Leaves) --- */
+        .falling-element {
+            position: absolute;
+            font-size: 25px; /* Larger for better visibility */
+            opacity: 0; /* Start invisible */
+            animation: fall linear infinite;
+            pointer-events: none; /* Allows clicks to pass through */
+            z-index: 0; /* Keep behind the letter */
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Envelope/Letter Container --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 380px;
+            perspective: 1000px; /* For 3D flip effect */
+            z-index: 10; /* Ensure it's above falling elements */
+        }
+
+        .envelope {
+            width: 100%;
+            background: var(--soft-gold);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            padding: 30px 25px;
+            box-sizing: border-box; /* Include padding in width */
+            transform-style: preserve-3d;
+            transition: transform 1s ease-in-out;
+            transform: rotateY(0deg); /* Initial state */
+        }
+
+        .envelope.flipped {
+            transform: rotateY(180deg); /* Flip state */
+        }
+
+        .envelope-front, .envelope-back {
+            -webkit-backface-visibility: hidden; /* Hide back of element when facing front */
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--soft-gold); /* Ensure both sides have the same background */
+            border-radius: 15px;
+            padding: 30px 25px;
+            box-sizing: border-box;
+        }
+
+        .envelope-back {
+            transform: rotateY(180deg); /* Position back side */
+        }
+
+        /* --- Front of the Letter (Cover) --- */
+        .envelope-front {
+            padding-top: 50px; /* Adjust for icon */
+        }
+        .bird-cover-icon {
+            font-size: 60px;
+            color: var(--forest-green);
+            animation: bounce 2s infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .open-message {
+            font-family: 'Dancing Script', cursive; /* A more personal, handwriting-like font */
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            margin-bottom: 10px;
+        }
+        .tap-prompt {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: #555;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        /* --- Back of the Letter (Content) --- */
+        .envelope-back {
+            text-align: left;
+            padding: 40px 30px; /* More padding for text */
+            color: var(--text-dark);
+        }
+
+        h2.letter-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--forest-green);
+            margin-bottom: 25px;
+            text-align: center;
+            opacity: 0; /* Hidden initially */
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .letter-content p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0; /* Hidden initially */
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            text-align: center; /* Center the paragraphs */
+        }
+
+        .letter-content p:last-of-type {
+            margin-bottom: 30px;
+        }
+
+        .letter-footer {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--forest-green);
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0; /* Hidden initially */
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .heart {
+            color: var(--heart-red);
+            animation: beat 1s infinite;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Active states for sequential reveal --- */
+        .revealed {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="letterEnvelope">
+            <div class="envelope-front">
+                <span class="bird-cover-icon">🐦</span>
+                <p class="open-message">A special message for you...</p>
+                <p class="tap-prompt">(Tap to open)</p>
+            </div>
+
+            <div class="envelope-back">
+                <h2 class="letter-header" id="headerText">My Dear Oishy,</h2>
+                <div class="letter-content" id="letterContent">
+                    <p class="message-part">
+                        "Hey my little bird, do you really think you can get by without talking to me?"
+                    </p>
+                    <p class="message-part">
+                        "Because I definitely can’t."
+                    </p>
+                    <p class="message-part">
+                        "In my entire forest, you are the <b>only bird</b>."
+                    </p>
+                    <p class="message-part">
+                        "If you fly away, my forest will be empty and lost."
+                    </p>
+                    <p class="message-part">
+                        "I’m sorry, my bird... I’ll be here with you until the very end."
+                    </p>
+                </div>
+                <div class="letter-footer" id="footerText">
+                    Stay with me? <span class="heart">❤</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const letterEnvelope = document.getElementById('letterEnvelope');
+        const headerText = document.getElementById('headerText');
+        const messageParts = document.querySelectorAll('.message-part');
+        const footerText = document.getElementById('footerText');
+
+        // Falling elements (birds and leaves)
+        function createFallingElement() {
+            const element = document.createElement('div');
+            element.className = 'falling-element';
+            const type = Math.random() < 0.7 ? '🍃' : '🐦'; // More leaves than birds
+            element.innerHTML = type;
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (Math.random() * 8 + 6) + 's'; // 6-14 seconds
+            element.style.animationDelay = Math.random() * 5 + 's';
+            element.style.fontSize = (Math.random() * 15 + 20) + 'px'; // 20-35px
+            document.body.appendChild(element);
+
+            // Remove element after it falls to prevent memory leak
+            element.addEventListener('animationiteration', () => {
+                element.remove();
+                createFallingElement(); // Create a new one
+            });
+        }
+
+        // Initialize falling elements
+        for (let i = 0; i < 25; i++) { // Increase count for more elements
+            createFallingElement();
+        }
+
+        // Letter opening animation
+        envelopeWrapper.addEventListener('click', () => {
+            if (!letterEnvelope.classList.contains('flipped')) {
+                letterEnvelope.classList.add('flipped');
+                setTimeout(revealLetterContent, 1000); // Start revealing after flip animation
+            }
+        });
+
+        function revealLetterContent() {
+            let delay = 0;
+
+            // Reveal header
+            setTimeout(() => {
+                headerText.classList.add('revealed');
+            }, delay);
+            delay += 1000; // Delay before first paragraph
+
+            // Reveal each message part sequentially
+            messageParts.forEach((part, index) => {
+                setTimeout(() => {
+                    part.classList.add('revealed');
+                }, delay);
+                delay += 1500; // Delay for each part to appear
+            });
+
+            // Reveal footer
+            setTimeout(() => {
+                footerText.classList.add('revealed');
+            }, delay);
+        }
+    </script>
+
+</body>
+</html>
+
